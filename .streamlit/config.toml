@@ -1,0 +1,12 @@
+[theme]
+font = "Nunito:https://fonts.googleapis.com/css2?family=Nunito&display=swap"
+codeFont = "'Space Mono':https://fonts.googleapis.com/css2?family=Space+Mono&display=swap"
+primaryColor = "#cb785c"
+
+[server]
+# Disable file watcher to avoid Windows drive path issues
+fileWatcherType = "none"
+
+[runner]
+# Automatically rerun on code changes (alternative to file watcher)
+magicEnabled = true

@@ -1,0 +1,196 @@
+
+/* Remove extra padding */
+.block-container {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+/* Bigger, better buttons */
+.stButton > button {
+  width: 100%;
+  height: auto;
+  min-height: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+[data-testid="stChatInputSubmitButton"] {
+ color: #cb785c !important;
+}
+
+[data-testid="stChatInputSubmitButton"]:hover {
+    color: #b5674f !important;
+    transform: translateY(-2px);
+    cursor: pointer;
+}
+
+[data-testid="stChatInputSubmitButton"]:disabled {
+  cursor: not-allowed;
+  color: #cb785c !important;
+  transform: none;
+}
+
+
+
+
+
+/* Hide streamlit branding */
+#MainMenu {
+  visibility: hidden;
+}
+footer {
+  visibility: hidden;
+}
+
+h2#quickstart{
+  padding: 0px;
+  font-size: 28px;
+}
+
+h4#login{
+  padding-bottom: 0px;
+}
+
+h2#ask-teachpal{
+  font-size: 28px;
+  padding: 0px;
+}
+
+h3#your-activity{
+  padding: 5px 0px;
+}
+
+h3#your-lesson-plan{
+  padding-top: 0px;
+}
+
+.stMainBlockContainer>div>div:nth-of-type(2) .stHorizontalBlock.st-emotion-cache-1permvm.e196pkbe2{
+  align-items: center;
+  margin-bottom: 10px;
+} 
+
+.stMainBlockContainer>div>div:nth-of-type(4) .stHorizontalBlock.st-emotion-cache-1permvm.e196pkbe2{
+align-items: start;
+}
+
+.stMainBlockContainer>div>div:nth-of-type(4) .stMarkdown{
+  margin-bottom: 24px;
+}
+
+.st-emotion-cache-y5ykoy.et2rgd20{
+  font-size: 16px;
+}
+
+.stButton > button[kind="primary"] {
+    background-color: #cb785c;
+    color: white;
+}
+
+.stButton > button[kind="primary"]:hover {
+    background-color: #b5674f; 
+    transform: translateY(-2px); 
+    cursor: pointer;
+}
+
+.stButton > button[kind="secondary"]:hover {
+    background-color: #f8f8f8;
+    border-color: rgba(49, 51, 63, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+}
+
+/* .stMainBlockContainer {
+  padding-top: 0px;
+} */
+
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24
+}
+
+.stDownloadButton{
+  max-width: 100px;
+}
+
+div[data-testid="stDownloadButton"] button {
+  width: auto;
+  position: relative;
+  margin-left: auto;
+  display: block;
+  margin-right: 0px;
+  margin-top: -40px;
+  height: 30px;
+  margin-bottom: -20px;
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  color: #64748b;
+  padding: 4px 12px;
+  font-size: 12px;
+}
+
+div[data-testid="stDownloadButton"] button:hover {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+}
+
+.download-pdf-and-word-container {
+    display: flex;
+    align-items: flex-end;
+    border: 1px solid red;
+}
+
+/* .stColumn .stVerticalBlock .st-emotion-cache-18kf3ut.e196pkbe3 .stHorizontalBlock {
+    width: 250px;
+} */
+
+
+/* Tabs */
+.stMainBlockContainer>div>div:nth-of-type(3)>div{
+  border-bottom: 1px solid #6B7280;
+  margin-bottom: 15px !important;
+}
+
+.st-emotion-cache-105waz3 {
+    width: auto;
+    flex: 0 0 auto;
+  }
+/* Tab Container */
+.tab-container {
+    margin-bottom: 1rem;
+}
+
+
+/* Secondary button styling  */
+.stMainBlockContainer>div>div:nth-of-type(3) button[kind="secondary"] {
+  color: black;
+  border: none;
+  padding: 0px 12px;
+  font-size: 16px;
+ }
+
+ .stMainBlockContainer>div>div:nth-of-type(3) button[kind="primary"] {
+  background-color: transparent;
+  color: #cb785c;
+  border: none;
+  border-bottom: 2px solid #cb785c;
+  
+  border-radius: 0px;
+  margin-bottom: -3px;
+ }
+
+ 
+ .stMainBlockContainer>div>div:nth-of-type(3) button[kind="secondary"]:hover {
+  background-color: #f3f4f6;
+  color: #cb785c;
+  border-radius: 0px;
+ }
+
+ /* Form */
+ .stForm>div>div{
+  margin-bottom: 15px;
+ }
