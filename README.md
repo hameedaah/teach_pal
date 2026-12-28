@@ -51,8 +51,14 @@ flowchart TD
 
 ## Application screenshots
 
-<!-- Add screenshots of the chat interface, lesson planner and assessment builder here once those files are available in the repository. -->
+### AI Teaching Assistant
+![Chat](docs/images/Home_Interface.png)
 
+### Lesson Planner
+![Lesson Planner in Yoruba](docs/images/Lesson-Plan-Generator-Yoruba.png)
+
+### Assessment Builder
+![Assessment Builder](docs/images/Quiz-builder-Interface.png)
 ## Project structure
 
 ```text
