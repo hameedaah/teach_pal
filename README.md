@@ -54,11 +54,11 @@ flowchart TD
 ### AI Teaching Assistant
 ![Chat](docs/images/Home_Interface.png)
 
-### Lesson Planner
+### Lesson Planner In Yoruba
 ![Lesson Planner in Yoruba](docs/images/Lesson-Plan-Generator-Yoruba.png)
 
 ### Assessment Builder
-![Assessment Builder](docs/images/Quiz-builder-Interface.png)
+![Assessment Builder](docs/images/Quiz-Builder-Interface.png)
 ## Project structure
 
 ```text
