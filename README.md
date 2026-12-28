@@ -1,157 +1,161 @@
+# TeachPal
 
-# 🎓 TeachPal  
-### _Accelerating Educators with AI to Accelerate Education_
+**Curriculum-grounded AI teaching assistant for Nigerian educators**
 
-TeachPal is an **AI-powered teaching assistant** that helps educators design lesson plans, create assessments, and understand curriculum topics aligned with Nigeria’s new educational framework.  
-Built with **Streamlit**, **Google Gemini**, and **Retrieval-Augmented Generation (RAG)**, it provides teachers with context-aware, ready-to-use materials, even offline.
+TeachPal is a generative AI application designed to support teachers with curriculum-aligned lesson planning, assessment creation and educational questions. It combines retrieval-augmented generation (RAG), Google Gemini and a Streamlit interface to provide context-aware teaching materials that can be exported for offline classroom use.
 
----
+## Features
 
-## 🚀 Features
+- **AI teaching assistant:** Ask curriculum-related questions through a conversational interface.
+- **Lesson planner:** Generate structured lesson plans based on curriculum context and user inputs.
+- **Assessment builder:** Create quizzes and formative assessments.
+- **Multilingual support:** Interact in English, Hausa, Yoruba and Igbo.
+- **Curriculum retrieval:** Retrieve relevant curriculum passages from a ChromaDB vector store to provide context for generation.
+- **Document export:** Download generated materials as PDF or Word documents for offline use.
 
-- 💬 **AI Teaching Assistant (Chat)** – Ask curriculum-based questions and get contextual answers.  
-- 📝 **Lesson Plan Generator** – Automatically generate structured, curriculum-aligned lesson plans.  
-- 📊 **Assessment Builder** – Create quizzes and formative assessments instantly.  
-- 🌍 **Multilingual Support** – Interact in English, Hausa, Yoruba, or Igbo.  
-- 🧠 **Retrieval-Augmented Generation (RAG)** – Ensures responses are grounded in the official Nigerian curriculum.  
-- 💾 **Offline-Ready Exports** – Download your lesson or quiz as PDF or Word for offline use.  
+## Technology stack
 
----
+| Technology | Purpose |
+|---|---|
+| Python | Application logic and AI integration |
+| Streamlit | Web interface |
+| Google Gemini | Language model and content generation |
+| ChromaDB | Vector storage and semantic retrieval |
+| FPDF2 | PDF generation |
+| python-docx | Word document export |
+| python-dotenv | Environment configuration |
 
-## 🧱 System Architecture
+## System architecture
 
-TeachPal follows a modular five-layer architecture:
-
-1. **User Interface Layer** – Built in Streamlit, featuring Home (Chat), Lesson Planner, and Quiz Builder tabs.  
-2. **Core Logic Layer** – Python modules that handle AI prompts, curriculum ingestion, and structured content generation.  
-3. **AI Processing Layer** – Uses Google Gemini (`gemini-2.5-flash`) for fast, accurate natural language responses.  
-4. **Data Retrieval (RAG) Layer** – Employs ChromaDB for semantic search across curriculum PDFs.  
-5. **Export Layer (Offline Support)** – Converts generated outputs into downloadable PDF and Word files for offline teaching.
-
-
----
-
-## 🧩 Folder Structure
-
+```mermaid
+flowchart TD
+    A[Educator] --> B[Streamlit interface]
+    B --> C[Chat, lesson planner or assessment builder]
+    C --> D[Prompt preparation]
+    D --> E[ChromaDB curriculum retrieval]
+    F[Curriculum documents] --> E
+    E --> G[Google Gemini with retrieved context]
+    G --> H[Generated teaching materials]
+    H --> I[Streamlit display]
+    H --> J[PDF and Word export]
 ```
 
-EducatorAI/
-│
-├── app.py                  # Main Streamlit app
-├── chat.py                 # Chat interface logic
-├── lesson_plan.py          # Lesson generation UI
-├── assessment.py           # Assessment builder UI
-│
+## How it works
+
+1. A teacher enters a question or specifies requirements for a lesson or assessment.
+2. The application retrieves relevant curriculum content using semantic search.
+3. The retrieved passages and user request provide context for the Gemini model.
+4. Generated content is displayed in the application.
+5. Teachers can download supported outputs and use them without an internet connection.
+
+
+## Application screenshots
+
+<!-- Add screenshots of the chat interface, lesson planner and assessment builder here once those files are available in the repository. -->
+
+## Project structure
+
+```text
+teach_pal/
+├── app.py                     # Main Streamlit application
+├── chat.py                    # Chat interface
+├── lesson_plan.py             # Lesson planning interface
+├── assessment.py              # Assessment builder interface
 ├── core/
-│   ├── chatbot.py          # Gemini-based chatbot logic
-│   ├── lesson_generator.py # Lesson plan generator
-│   ├── quiz_generator.py   # Assessment generator
-│   ├── rag_retrieval.py    # Curriculum retrieval via ChromaDB
-│
+│   ├── chatbot.py             # Gemini chatbot logic
+│   ├── lesson_generator.py    # Lesson generation
+│   ├── quiz_generator.py      # Quiz generation
+│   └── rag_retrieval.py       # Curriculum retrieval
+├── auth/                      # Authentication-related modules
 ├── data/
-│   ├── translations.py     # Multi-language dictionary
-│   ├── curriculum/         # Curriculum PDFs (NERDC aligned)
-│   ├── chroma_db/          # Vector embeddings database
-│
+│   ├── translations.py        # Multilingual resources
+│   ├── curriculum/            # Curriculum documents
+│   └── chroma_db/              # Vector database
 ├── utils/
-│   ├── download_pdf_and_word.py  # PDF/DOCX export helpers
+│   ├── download_pdf_and_word.py
 │   └── download.py
-│
-├── assets/
-│   ├── styles.css          # UI styling for Streamlit
-│
-├── .env                    # API keys and environment settings
-├── requirements.txt        # Python dependencies
+├── assets/                    # Application styling and assets
+├── fonts/
+├── .streamlit/                # Streamlit configuration
+├── .gitignore
+├── requirements.txt
+├── packages.txt
+├── LICENSE
 └── README.md
+```
 
-````
+## Getting started
 
----
-
-## ⚙️ Installation & Setup
-
-### 1️⃣ Clone the repository
-```bash
-git clone 
-````
-
-### 2️⃣ Create and activate a virtual environment
+### 1. Clone the repository
 
 ```bash
+git clone https://github.com/hameedaah/teach_pal.git
+cd teach_pal
+```
+
+### 2. Set up a virtual environment
+
+Windows (PowerShell):
+
+```powershell
 python -m venv .venv
-source .venv/bin/activate       # For macOS/Linux
-.venv\Scripts\activate          # For Windows
+.\.venv\Scripts\Activate.ps1
 ```
 
-### 3️⃣ Install dependencies
+macOS/Linux:
 
 ```bash
-pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-### 4️⃣ Set your environment variables
-
-Create a `.env` file in the root directory:
+### 3. Install dependencies
 
 ```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Configure the Gemini API key
+
+Create a local `.env` file in the project root:
+
+```dotenv
 GOOGLE_API_KEY=your_gemini_api_key_here
 ```
 
-### 5️⃣ Run the app
+Use your own API key. Do not commit real credentials or Streamlit secrets to version control.
+
+Ensure the required curriculum documents and ChromaDB resources are available at the locations expected by the retrieval module before running the application. Use only materials you are authorised to access and distribute.
+
+### 5. Run the application
 
 ```bash
 streamlit run app.py
 ```
 
----
+Open the local URL provided by Streamlit.
 
-## 🧠 How It Works
+## Limitations and future work
 
-1. **Teachers interact** with TeachPal via a friendly chat interface or form inputs.
-2. **Core logic** prepares structured prompts and retrieves curriculum snippets from ChromaDB.
-3. **Google Gemini** processes the request, generating context-aware content.
-4. **Outputs** are rendered in Streamlit and can be **exported to PDF/Word** for offline classroom use.
+- Content generation using the Gemini API requires internet access and valid credentials.
+- Downloaded documents can be used offline; the current application does not provide offline LLM inference.
+- Retrieval quality depends on the available curriculum documents and vector index.
+- Generated lesson plans and assessments should be verified for accuracy, curriculum alignment and suitability before classroom use.
 
----
+Future enhancements could include systematic evaluation of retrieval quality and multilingual outputs, editable lesson templates, voice input, integrations with learning management systems and offline inference with local models.
 
-## 📦 Dependencies
+## Author
 
-* [Streamlit](https://streamlit.io) – UI framework
-* [Google Gemini API](https://ai.google.dev) – Core AI model
-* [ChromaDB](https://docs.trychroma.com) – Vector store for RAG
-* [FPDF2](https://pypi.org/project/fpdf2/) – PDF generation
-* [python-docx](https://pypi.org/project/python-docx/) – Word export
-* [streamlit-extras](https://github.com/arnaudmiribel/streamlit-extras) – Navigation utilities
-* [dotenv](https://pypi.org/project/python-dotenv/) – Environment variable management
+**Hameedat Abdussalam** — [GitHub](https://github.com/hameedaah)
 
----
+Project focused on applied generative AI, information retrieval and educational technology.
 
-## 🌐 Future Enhancements
+## Licence
 
-* 🔊 Voice-based question support.
-* 📈 Analytics dashboard for lesson tracking.
-* 🧩 LMS integration (Google Classroom, Canvas).
-* 🤖 Offline inference using local LLMs (e.g., Phi-3, Mistral).
-* 🪶 Editable lesson templates and AI content refinement tools.
+The repository includes an MIT licence. See [LICENSE](LICENSE) for the terms. Third-party curriculum materials and services may be subject to separate terms.
 
+## Acknowledgements
 
-## 🧾 License
-
-This project is licensed under the **MIT License**.
-See the [LICENSE](LICENSE) file for details.
-
----
-
-## 💡 Acknowledgements
-
-* [NERDC Nigeria](https://nerdc.gov.ng) – Official curriculum resources.
-* [Google AI Studio](https://ai.google.dev) – Model access.
-* [Streamlit Community](https://discuss.streamlit.io) – Developer tools and plugins.
-
----
-
-## ✨ About
-
-**TeachPal** is part of an ongoing initiative to empower educators in resource-limited contexts through AI.
-By combining curriculum alignment, AI generation, and offline readiness, TeachPal makes quality teaching materials accessible to every teacher, anytime, anywhere.
-
+- Nigerian Educational Research and Development Council (NERDC) — curriculum resources.
+- Google AI Studio — Gemini model access.
+- Streamlit and ChromaDB — application and retrieval tools.
